@@ -1,0 +1,11 @@
+struct test {
+	name: [u8; 16],
+	version: u32,
+	size: u8,
+	data: union {
+		byte: u8 if size == 1,
+		half: u16 if size == 2,
+		word: u32 if size == 4,
+		dword: u64 if size == 8,
+	},
+};

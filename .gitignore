@@ -1,5 +1,9 @@
 destruct
 destruct.inc
+test/data.[cho]
+test/test
+test/test.bin
+test/main.o
 y.tab.h
 test.[ch]
 *.o
