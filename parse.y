@@ -29,7 +29,7 @@ void yyerror (const char *, ...);
 %%
 
 file		: file struct ';'			{ list_push (&$$, &$1, $2.st); }
-      		|					{ list_new (&$$); }
+      		| struct ';'				{ list_new_with (&$$, $1.st); }
 		;
 
 struct		: STRUCT ident '{' items comma '}' 	{ structure (&$$, $2.s, &$4); }

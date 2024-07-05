@@ -1,3 +1,4 @@
+PREFIX = /usr/local
 OBJ = parse.o lex.o gen.o main.o
 
 all: destruct
@@ -9,6 +10,10 @@ run: destruct
 
 clean:
 	rm -f destruct destruct.inc y.tab.h test.[ch] *.o *.core
+
+install: destruct
+	mkdir -p ${DESTDIR}${PREFIX}/bin
+	cp -f destruct ${DESTDIR}${PREFIX}/bin/
 
 destruct: destruct.inc ${OBJ}
 	${CC} -o $@ ${OBJ}
