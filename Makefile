@@ -5,6 +5,7 @@ all: destruct
 run: destruct
 	./destruct -H test.h -o test.c test.txt
 	cat test.h test.c
+	cc -c -o /dev/null test.c
 
 clean:
 	rm -f destruct destruct.inc y.tab.h test.[ch] *.o *.core

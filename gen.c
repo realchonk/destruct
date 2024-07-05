@@ -255,7 +255,7 @@ void encode (FILE *out, size_t *offset, struct type *ty, const char *from, const
 	case T_U32:
 	case T_U64:
 		prindent (out, indent);
-		fprintf (out, "write%zu (out + %zu, %s);\n", sz * 8, *offset, from);
+		fprintf (out, "dst_write%zu (out + %zu, %s);\n", sz * 8, *offset, from);
 		*offset += sz;
 		break;
 	case T_ARRAY:
@@ -339,7 +339,7 @@ void decode (FILE *out, size_t *offset, struct type *ty, const char *into, const
 	case T_U32:
 	case T_U64:
 		prindent (out, indent);
-		fprintf (out, "%s = read%zu (in + %zu);\n", into, sz * 8, *offset);
+		fprintf (out, "%s = dst_read%zu (in + %zu);\n", into, sz * 8, *offset);
 		*offset += sz;
 		break;
 	case T_ARRAY:

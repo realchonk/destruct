@@ -9,7 +9,7 @@ struct asdf {
 	z: u64,
 	a: [u64; 4],
 	t: struct test,
-	x: struct {
+	k: struct {
 		a: u8,
 		arr: [struct test; 3],
 		u: union {
@@ -21,7 +21,7 @@ struct asdf {
 		a: u8 if x == 0,
 		b: u8 if x == 1,
 	},
-	z: i8,
+	d: i8,
 };
 
 struct elf64_ehdr {
