@@ -1,0 +1,6 @@
+destruct
+destruct.inc
+y.tab.h
+*.o
+*.swp
+*.core

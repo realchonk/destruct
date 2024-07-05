@@ -1,4 +1,4 @@
-OBJ = parse.o lex.o main.o
+OBJ = parse.o lex.o gen.o main.o
 
 all: destruct
 
@@ -6,7 +6,7 @@ run: destruct
 	./destruct < test.txt
 
 clean:
-	rm -f destruct destruct.inc y.tab.h *.o
+	rm -f destruct destruct.inc y.tab.h *.o *.core
 
 destruct: destruct.inc ${OBJ}
 	${CC} -o $@ ${OBJ}
