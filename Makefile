@@ -3,10 +3,11 @@ OBJ = parse.o lex.o gen.o main.o
 all: destruct
 
 run: destruct
-	./destruct < test.txt
+	./destruct -H test.h -o test.c test.txt
+	cat test.h test.c
 
 clean:
-	rm -f destruct destruct.inc y.tab.h *.o *.core
+	rm -f destruct destruct.inc y.tab.h test.[ch] *.o *.core
 
 destruct: destruct.inc ${OBJ}
 	${CC} -o $@ ${OBJ}

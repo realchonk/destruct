@@ -1,6 +1,7 @@
 destruct
 destruct.inc
 y.tab.h
+test.[ch]
 *.o
 *.swp
 *.core

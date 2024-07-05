@@ -8,9 +8,6 @@
 #define DST_BIG_ENDIAN 4321
 #define DST_DEFAULT_ENDIAN DST_LITTLE_ENDIAN
 
-void gen (struct structure **, int from, int to);
-struct structure **parse (void);
-
 int parse_endian2 (const char *s)
 {
 	if (strcmp (s, "little") == 0) {
@@ -40,20 +37,28 @@ void parse_endian (char *s, int *from, int *to)
 
 int usage (void)
 {
-	fputs ("usage: destruct [-e endian[:endian]]\n", stderr);
+	fputs ("usage: destruct [-e endian[:endian]] [-H headerfile] [-o srcfile] [input]\n", stderr);
 	return 1;
 }
 
 int main (int argc, char *argv[])
 {
 	struct structure **file;
+	const char *hdrpath = NULL, *srcpath = NULL;
+	FILE *src = stdout, *hdr = stdout;
 	int from = DST_DEFAULT_ENDIAN, to = DST_DEFAULT_ENDIAN;
 	int option;
 
-	while ((option = getopt (argc, argv, "e:")) != -1) {
+	while ((option = getopt (argc, argv, "e:H:o:")) != -1) {
 		switch (option) {
 		case 'e':
 			parse_endian (optarg, &from, &to);
+			break;
+		case 'H':
+			hdrpath = optarg;
+			break;
+		case 'o':
+			srcpath = optarg;
 			break;
 		default:
 			return usage ();
@@ -70,6 +75,18 @@ int main (int argc, char *argv[])
 		return usage ();
 	}
 
+	if (hdrpath != NULL) {
+		hdr = fopen (hdrpath, "w");
+		if (hdr == NULL)
+			err (1, "cannot open '%s'", hdrpath);
+	}
+
+	if (srcpath != NULL) {
+		src = fopen (srcpath, "w");
+		if (src == NULL)
+			err (1, "cannot open '%s'", srcpath);
+	}
+
 	file = parse ();
 
 	if (file == NULL) {
@@ -77,7 +94,7 @@ int main (int argc, char *argv[])
 		return 1;
 	}
 
-	gen (file, from, to);
+	gen (file, hdrpath, hdr, src, from, to);
 
 	return 0;
 }

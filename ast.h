@@ -1,5 +1,6 @@
 #ifndef FILE_AST_H
 #define FILE_AST_H
+#include <stdio.h>
 
 enum type_type {
 	T_I8,
@@ -71,5 +72,8 @@ struct uitem {
 	struct type *type;
 	struct cond *cond;
 };
+
+void gen (struct structure **, const char *hdrpath, FILE *hdr, FILE *src, int from, int to);
+struct structure **parse (void);
 
 #endif // FILE_AST_H
