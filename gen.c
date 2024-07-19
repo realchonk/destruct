@@ -389,7 +389,7 @@ void decode (FILE *out, size_t *offset, struct type *ty, const char *into, const
 
 void print_decode (FILE *out, struct structure *st)
 {
-	fprintf (out, "void decode_%s (struct %s *out, uint8_t *in)\n{\n", st->name, st->name);
+	fprintf (out, "void decode_%s (struct %s *out, const uint8_t *in)\n{\n", st->name, st->name);
 
 	size_t offset = 0;
 
@@ -409,7 +409,7 @@ void print_decode (FILE *out, struct structure *st)
 void declare (FILE *out, struct structure *st)
 {
 	fprintf (out, "void encode_%s (uint8_t *out, const struct %s *in);\n", st->name, st->name);
-	fprintf (out, "void decode_%s (struct %s *out, uint8_t *in);\n", st->name, st->name);
+	fprintf (out, "void decode_%s (struct %s *out, const uint8_t *in);\n", st->name, st->name);
 }
 
 static const char *header =
