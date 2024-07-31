@@ -42,6 +42,8 @@ size_t size_of (struct type *ty)
 		return size_of_struct (ty->st);
 	case T_UNION:
 		return size_of_union (ty->un);
+	default:
+		abort ();
 	}
 }
 
@@ -91,6 +93,8 @@ size_t align_of (struct type *ty)
 		return align_of_struct (ty->st);
 	case T_UNION:
 		return align_of_union (ty->un);
+	default:
+		abort ();
 	}
 }
 
@@ -395,7 +399,6 @@ void print_decode (FILE *out, struct structure *st)
 
 	for (struct item **i = st->items; *i != NULL; ++i) {
 		struct item *it = *i;
-		size_t sz = size_of (it->type);
 		char *into;
 
 		asprintf (&into, "out->%s", it->name);
@@ -420,7 +423,7 @@ void include_guard (char *path)
 {
 	char *s;
 
-	s = strrchr (s, '/');
+	s = strrchr (path, '/');
 	if (s != NULL) {
 		++s;
 	} else {
