@@ -11,31 +11,35 @@ void yyerror (const char *, ...);
 %option noyywrap
 
 IDENT		[a-zA-Z_][a-zA-Z0-9_]*
-INT		0|[1-9][0-9]*
 
 %%
 
-[ \t\r\n\f]+	;
-[:;,{}\[\]]	return *yytext;
+[ \t\r\n\f]+		;
+[:;,(){}\[\]+*/-]	return *yytext;
 
-struct		return STRUCT;
-union		return UNION;
-if		return IF;
-i8		return I8;
-i16		return I16;
-i32		return I32;
-i64		return I64;
-u8		return U8;
-u16		return U16;
-u32		return U32;
-u64		return U64;
+sizeof			return SIZEOF;
+struct			return STRUCT;
+union			return UNION;
+const			return CONST;
+if			return IF;
+i8			return I8;
+i16			return I16;
+i32			return I32;
+i64			return I64;
+u8			return U8;
+u16			return U16;
+u32			return U32;
+u64			return U64;
 
-==		return EQ;
+==			return EQ;
 
-{IDENT}		yylval.s = strdup (yytext); return IDENT;
-{INT}		yylval.i = atoi (yytext); return INT;
+{IDENT}			yylval.s = strdup (yytext); return IDENT;
+[1-9][0-9]*		yylval.i = strtol (yytext, NULL, 10); return INT;
+0[xX][0-9a-fA-F]+	yylval.i = strtol (yytext + 2, NULL, 16); return INT;
+0[bB][01]+		yylval.i = strtol (yytext + 2, NULL, 2); return INT;
+0[0-7]*			yylval.i = strtol (yytext, NULL, 8); return INT;
 
-.		yyerror ("invalid input: '%c'", *yytext);
+.			yyerror ("invalid input: '%c'", *yytext);
 
 %%
 

@@ -7,7 +7,7 @@ void yyerror (const char *, ...);
 %}
 
 %token IDENT, INT
-%token STRUCT, UNION, IF, EQ
+%token SIZEOF, STRUCT, UNION, CONST, IF, EQ
 %token I8, I16, I32, I64, U8, U16, U32, U64
 
 %union {
@@ -55,7 +55,7 @@ type		: I8					{ type_simple (&$$, T_I8); }
 		| U16					{ type_simple (&$$, T_U16); }
 		| U32					{ type_simple (&$$, T_U32); }
 		| U64					{ type_simple (&$$, T_U64); }
-		| '[' type ';' INT ']'			{ type_array (&$$, $2.ty, $4.i); }
+		| '[' type ';' expr ']'			{ type_array (&$$, $2.ty, $4.i); }
 		| STRUCT IDENT				{ type_name (&$$, $2.s); }
 		| struct				{ type_struct (&$$, $1.st); }
 		| UNION '{' uitems comma '}'		{ type_union (&$$, &$3); }
@@ -74,6 +74,28 @@ value		: IDENT					{ val_name (&$$, $1.s); }
 
 cond		: IDENT EQ value			{ cond_cmp (&$$, $1.s, $3.val); }
       		;
+
+expr		: add					{ $$ = $1; }
+      		;
+
+add		: add '+' mult				{ $$.i = $1.i + $3.i; }
+     		| add '-' mult				{ $$.i = $1.i - $3.i; }
+		| mult					{ $$ = $1; }
+		;
+
+mult		: mult '*' unary			{ $$.i = $1.i * $3.i; }
+      		| mult '/' unary			{ $$.i = $1.i / $3.i; }
+		| unary					{ $$ = $1; }
+		;
+
+unary		: '-' unary				{ $$.i = -$2.i; }
+       		| atom					{ $$ = $1; }
+		;
+
+atom		: INT					{ $$.i = $1.i; }
+      		| SIZEOF '(' type ')'			{ $$.i = sizeof_type ($3.ty); }
+      		| '(' expr ')'				{ $$ = $2; }
+		;
 
 %%
 
@@ -196,3 +218,42 @@ void type_union (YYSTYPE *y, YYSTYPE *i)
 	y->ty->type = T_UNION;
 	y->ty->un = list_fin (i);
 }
+
+int sizeof_type (const struct type *ty)
+{
+	int x = 0;
+
+	switch (ty->type) {
+	case T_I8:
+	case T_U8:
+		return 1;
+	case T_I16:
+	case T_U16:
+		return 2;
+	case T_I32:
+	case T_U32:
+		return 4;
+	case T_I64:
+	case T_U64:
+		return 8;
+	case T_ARRAY:
+		return ty->len * sizeof_type (ty->inner);
+	case T_NAME:
+		yyerror ("sizeof (name) is not supported");
+		return -1;
+	case T_STRUCT:
+		for (struct item **it = ty->st->items; *it != NULL; ++it) {
+			x += sizeof_type ((*it)->type);
+		}
+		return x;
+	case T_UNION:
+		for (struct uitem **ui = ty->un; *ui != NULL; ++ui) {
+			int z = sizeof_type ((*ui)->type);
+			if (z > x)
+				z = x;
+		}
+		return x;
+	}
+}
+
+
