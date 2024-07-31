@@ -75,6 +75,13 @@ int main (int argc, char *argv[])
 		return usage ();
 	}
 
+	file = parse ();
+
+	if (file == NULL) {
+		puts ("parsing failed");
+		return 1;
+	}
+
 	if (hdrpath != NULL) {
 		hdr = fopen (hdrpath, "w");
 		if (hdr == NULL)
@@ -85,13 +92,6 @@ int main (int argc, char *argv[])
 		src = fopen (srcpath, "w");
 		if (src == NULL)
 			err (1, "cannot open '%s'", srcpath);
-	}
-
-	file = parse ();
-
-	if (file == NULL) {
-		puts ("parsing failed");
-		return 1;
 	}
 
 	gen (file, hdrpath, hdr, src, from, to);
