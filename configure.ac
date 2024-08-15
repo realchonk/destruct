@@ -1,5 +1,5 @@
 AC_PREREQ([2.71])
-AC_INIT([destruct], [0.6], [benni@stuerz.xyz])
+AC_INIT([destruct], [0.6.1], [benni@stuerz.xyz])
 
 AC_CONFIG_AUX_DIR([build-aux])
 AM_INIT_AUTOMAKE([1.16 foreign -Wall])
