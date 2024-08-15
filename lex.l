@@ -2,7 +2,7 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
-#include "y.tab.h"
+#include "parse.h"
 
 void yyerror (const char *, ...);
 %}
