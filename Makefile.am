@@ -9,5 +9,5 @@ full-clean: distclean
 	rm -f Makefile.in aclocal.m4 config.h.in configure
 	rm -f lex.c parse.c parse.h
 
-destruct.inc: destruct.h
-	${SED} "s/\$$/\\\\n/; s/$$(printf '\t')/\\\\t/g" < destruct.h | tr -d '\r\n' | ${SED} 's/^/"/; s/$$/"/' > $@
+destruct.inc: ${top_srcdir}/destruct.h
+	${SED} "s/\$$/\\\\n/; s/$$(printf '\t')/\\\\t/g" < ${top_srcdir}/destruct.h | tr -d '\r\n' | ${SED} 's/^/"/; s/$$/"/' > $@
