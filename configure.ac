@@ -1,4 +1,4 @@
-AC_PREREQ([2.72])
+AC_PREREQ([2.71])
 AC_INIT([destruct], [0.6], [benni@stuerz.xyz])
 
 AC_CONFIG_AUX_DIR([build-aux])
